@@ -50,6 +50,7 @@
                     <group>
                         <group>
                             <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="lead_id" readonly="state != 'draft'"/>
                             <field name="service_id" readonly="state != 'draft'"/>
                             <field name="user_id" readonly="state in ('done', 'cancelled')"/>
                         </group>
@@ -94,6 +95,7 @@
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="service_id"/>
+                <field name="lead_id"/>
                 <filter name="my_appointments" string="My Appointments" domain="[('user_id', '=', uid)]"/>
                 <separator/>
                 <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>

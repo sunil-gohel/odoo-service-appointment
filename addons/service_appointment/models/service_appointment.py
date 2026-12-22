@@ -14,6 +14,7 @@ class ServiceAppointment(models.Model):
     partner_id = fields.Many2one(
         "res.partner", string="Customer", required=True, tracking=True
     )
+    lead_id = fields.Many2one("crm.lead", string="Lead", index=True)
     service_id = fields.Many2one("service.type", required=True, tracking=True)
     user_id = fields.Many2one(
         "res.users",
