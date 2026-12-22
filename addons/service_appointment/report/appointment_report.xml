@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_appointment" model="ir.actions.report">
+        <field name="name">Appointment Slip</field>
+        <field name="model">service.appointment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">service_appointment.report_appointment</field>
+        <field name="binding_model_id" ref="model_service_appointment"/>
+        <field name="print_report_name">'Appointment - %s' % object.name.replace('/', '-')</field>
+    </record>
+
+    <template id="report_appointment">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Appointment <span t-field="doc.name"/></h2>
+                        <table class="table table-sm mt-4">
+                            <tr><th>Customer</th><td><span t-field="doc.partner_id"/></td></tr>
+                            <tr><th>Service</th><td><span t-field="doc.service_id"/></td></tr>
+                            <tr><th>Assigned To</th><td><span t-field="doc.user_id"/></td></tr>
+                            <tr><th>Start</th><td><span t-field="doc.start_datetime"/></td></tr>
+                            <tr><th>End</th><td><span t-field="doc.end_datetime"/></td></tr>
+                            <tr><th>Price</th><td><span t-field="doc.price"/></td></tr>
+                            <tr><th>Status</th><td><span t-field="doc.state"/></td></tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

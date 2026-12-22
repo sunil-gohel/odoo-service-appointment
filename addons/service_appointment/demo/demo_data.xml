@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="product_consultation" model="product.product">
+        <field name="name">Consultation</field>
+        <field name="detailed_type">service</field>
+        <field name="list_price">500</field>
+    </record>
+    <record id="product_installation" model="product.product">
+        <field name="name">Home Installation</field>
+        <field name="detailed_type">service</field>
+        <field name="list_price">1500</field>
+    </record>
+
+    <record id="service_consultation" model="service.type">
+        <field name="name">Consultation</field>
+        <field name="duration">0.5</field>
+        <field name="price">500</field>
+        <field name="product_id" ref="product_consultation"/>
+    </record>
+    <record id="service_installation" model="service.type">
+        <field name="name">Home Installation</field>
+        <field name="duration">2</field>
+        <field name="price">1500</field>
+        <field name="product_id" ref="product_installation"/>
+    </record>
+
+    <!-- Times are stored in UTC: 05:00 UTC is 10:30 in India. -->
+    <record id="appointment_1" model="service.appointment">
+        <field name="partner_id" ref="base.res_partner_2"/>
+        <field name="service_id" ref="service_consultation"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="start_datetime" eval="(DateTime.today() + relativedelta(days=1, hour=5, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="appointment_2" model="service.appointment">
+        <field name="partner_id" ref="base.res_partner_3"/>
+        <field name="service_id" ref="service_installation"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="start_datetime" eval="(DateTime.today() + relativedelta(days=1, hour=7, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+</odoo>
